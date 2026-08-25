@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark" translate="no">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="robots" content="index, follow, noarchive, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="google" content="notranslate">
+    <meta name="apple-mobile-web-app-title" content="GFlyStreamTV" />
+    <meta name="application-name" content="GFlyStreamTV" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Regardez des milliers de films et séries en streaming HD sur GFlyStreamTV. Catalogue complet en VF et VOSTFR, live TV, collections et watch parties synchronisées entre amis." />
+
+    <!-- Prefetch -->
+    <link rel="dns-prefetch" href="//image.tmdb.org">
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+    <link rel="dns-prefetch" href="//www.gstatic.com">
+    <link rel="dns-prefetch" href="//www.google.com">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5" />
+    <link rel="icon" type="image/png" href="/gflystreamtv-96.png?v=5" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico?v=5" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/gflystreamtv-180.png?v=5" />
+    <link rel="manifest" href="/assets/manifest-BW-5GP2-.json" />
+
+    <title data-rh="true">GFlyStreamTV — Films et séries en streaming gratuit | VF, VOSTFR, HD</title>
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" data-rh="true">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "GFlyStreamTV",
+        "alternateName": "GFlyStreamTV Streaming",
+        "url": "https://movix.cash",
+        "description": "GFlyStreamTV est une plateforme française open-source (CC BY-NC 4.0) de streaming multimédia : films, séries, anime, TV en direct et Watch Parties synchronisées.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://gflystreamtv.xyz/gflystreamtv-512.png?v=5",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://t.me/movix_site"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "movixstreaming@gmail.com",
+          "availableLanguage": ["French", "English"]
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "GFlyStreamTV",
+        "url": "https://movix.cash",
+        "inLanguage": "fr",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://movix.cash/search?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+    </script>
+  <script>
+    // Object.hasOwn is ES2022 (Chrome 93+, Safari 15.4+, Firefox 92+). react-markdown
+    // calls it directly; older Chromium builds (e.g. Chrome 88 on armv7l) crash without this.
+    if (typeof Object.hasOwn !== 'function') {
+      Object.defineProperty(Object, 'hasOwn', {
+        value: function (obj, prop) {
+          if (obj === null || obj === undefined) {
+            throw new TypeError('Cannot convert undefined or null to object');
+          }
+          return Object.prototype.hasOwnProperty.call(Object(obj), prop);
+        },
+        configurable: true,
+        writable: true,
+      });
+    }
+  </script>
+  <script>
+    (() => {
+      const buildId = '2026-08-02T08:38:26.799Z';
+      const buildStorageKey = 'movix_build_id';
+      const recoveryStorageKey = `movix_build_recovery_${buildId}`;
+      const refreshSearchParam = 'movix_build_refresh';
+
+      const buildRecoveryUrl = () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set(refreshSearchParam, `${buildId}-${Date.now()}`);
+        return url.toString();
+      };
+
+      const recoverClientCache = async () => {
+        try {
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map((registration) => registration.unregister()));
+          }
+
+          if ('caches' in window) {
+            const cacheKeys = await caches.keys();
+            await Promise.all(cacheKeys.map((cacheKey) => caches.delete(cacheKey)));
+          }
+        } catch {
+          // Ignore cleanup errors and continue with reload.
+        }
+
+        try {
+          localStorage.setItem(buildStorageKey, buildId);
+          sessionStorage.setItem(recoveryStorageKey, 'done');
+        } catch {
+          // Ignore storage errors.
+        }
+
+        window.location.replace(buildRecoveryUrl());
+      };
+
+      try {
+        const currentUrl = new URL(window.location.href);
+        const previousBuildId = localStorage.getItem(buildStorageKey);
+        const alreadyRecovered = sessionStorage.getItem(recoveryStorageKey) === 'done';
+
+        if (previousBuildId && previousBuildId !== buildId && !alreadyRecovered) {
+          window.__MOVIX_CACHE_RECOVERY__ = recoverClientCache();
+          return;
+        }
+
+        localStorage.setItem(buildStorageKey, buildId);
+
+        if (currentUrl.searchParams.has(refreshSearchParam)) {
+          currentUrl.searchParams.delete(refreshSearchParam);
+          window.history.replaceState({}, document.title, currentUrl.toString());
+        }
+      } catch {
+        // Ignore storage errors.
+      }
+
+      window.addEventListener('error', (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLScriptElement)) return;
+        if (target.type !== 'module') return;
+        if (!target.src.includes('/assets/')) return;
+
+        try {
+          if (sessionStorage.getItem(recoveryStorageKey) === 'done') {
+            return;
+          }
+        } catch {
+          // Ignore storage errors.
+        }
+
+        window.__MOVIX_CACHE_RECOVERY__ = recoverClientCache();
+      }, true);
+    })();
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q3B4D5KQL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6Q3B4D5KQL');
+  </script>
+  <script type="module" crossorigin src="/assets/index-C2F-qRUu.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BM3Ffeng.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-B2zTXonl.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-By-J0kSF.js">
+  <link rel="modulepreload" crossorigin href="/assets/axios-DqePAnSI.js">
+  <link rel="modulepreload" crossorigin href="/assets/embla-carousel-react.esm-DDlb1iA9.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion-C9WdIqjt.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-B0l71ZVj.js">
+  <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-CcOq-2cP.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendar-PfCKMMVp.js">
+  <link rel="modulepreload" crossorigin href="/assets/check-DTVVu5mC.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-down-Dq9HMtxf.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-left-CM8RT8MJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-right-DmArlffa.js">
+  <link rel="modulepreload" crossorigin href="/assets/external-link-D8BFdddd.js">
+  <link rel="modulepreload" crossorigin href="/assets/info-B6HnAC0K.js">
+  <link rel="modulepreload" crossorigin href="/assets/pause-CYaO14Nj.js">
+  <link rel="modulepreload" crossorigin href="/assets/play-D-r2T25X.js">
+  <link rel="modulepreload" crossorigin href="/assets/star-Ceztl2uH.js">
+  <link rel="modulepreload" crossorigin href="/assets/trash-2-Jy3zV-qB.js">
+  <link rel="modulepreload" crossorigin href="/assets/users-BJRI1EqP.js">
+  <link rel="modulepreload" crossorigin href="/assets/x-CveJO0Yj.js">
+  <link rel="modulepreload" crossorigin href="/assets/radix-BjcpExlT.js">
+  <link rel="modulepreload" crossorigin href="/assets/utils-BAXfflNK.js">
+  <link rel="modulepreload" crossorigin href="/assets/lazyWithRetry-CrO_1MK6.js">
+  <link rel="modulepreload" crossorigin href="/assets/PrefetchLink-OskAce6i.js">
+  <link rel="modulepreload" crossorigin href="/assets/shiny-text-CJTxGCUO.js">
+  <link rel="modulepreload" crossorigin href="/assets/tooltip-BpLerDP7.js">
+  <link rel="modulepreload" crossorigin href="/assets/runtime-Czpal1Y0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-CkR7kKuD.js">
+  <link rel="modulepreload" crossorigin href="/assets/syncStorage-Bn_2yACn.js">
+  <link rel="modulepreload" crossorigin href="/assets/vipUtils-B44DFzao.js">
+  <link rel="modulepreload" crossorigin href="/assets/ProfileContext-BZLQg2mh.js">
+  <link rel="modulepreload" crossorigin href="/assets/languageAvailability-B4kDXJ5E.js">
+  <link rel="modulepreload" crossorigin href="/assets/accountAuth-ojod6kRq.js">
+  <link rel="modulepreload" crossorigin href="/assets/adPopupMode-DqPxt0P-.js">
+  <link rel="modulepreload" crossorigin href="/assets/idEncoder-D1O9mw81.js">
+  <link rel="modulepreload" crossorigin href="/assets/tmdbKeywords-DuHk1e8n.js">
+  <link rel="stylesheet" crossorigin href="/assets/motion-fOJvfYOR.css">
+  <link rel="stylesheet" crossorigin href="/assets/PrefetchLink-CGmq9_dR.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CRwoyuh7.css">
+</head>
+<body>
+    
+    <div id="root"></div>
+
+    <script>
+      // Cache-bust the Cast SDK URL on every page load so a stale SDK never
+      // sticks around in the browser/SW cache (defensive — gstatic already
+      // sets sane Cache-Control, but cinepulse does this too).
+      (function loadCastSender() {
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1&cb=' + Date.now();
+        document.body.appendChild(s);
+      })();
+    </script>
+</body>
+</html>

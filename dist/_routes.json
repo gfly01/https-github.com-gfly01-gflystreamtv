@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/*",
+    "/wasm/*",
+    "/avatars/*",
+    "/live/*",
+    "/WatchpartyTutorial/*",
+    "/gflystreamtv.png",
+    "/gflystreamtv-96.png",
+    "/gflystreamtv-180.png",
+    "/gflystreamtv-192.png",
+    "/gflystreamtv-512.png",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/sw.js"
+  ]
+}
