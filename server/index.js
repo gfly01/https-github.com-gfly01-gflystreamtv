@@ -33,6 +33,33 @@ app.use('/*', async (c, next) => {
 
 app.get('/health', (c) => c.json({ ok: true, runtime: 'node', app: 'movix-hono' }));
 
+const TMDB_API_BASE = 'https://api.themoviedb.org/3';
+const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
+
+app.get('/api/motn/:type/:id', async (c) => {
+  const type = c.req.param('type');
+  const id = c.req.param('id');
+  const country = c.req.query('country') || 'fr';
+  if (type !== 'movie' && type !== 'tv') {
+    return c.json({ error: 'invalid type' }, 400);
+  }
+  if (!TMDB_API_KEY) {
+    return c.json({ error: 'TMDB_API_KEY is not configured' }, 503);
+  }
+  try {
+    const url = new URL(
+      `${TMDB_API_BASE}/${type}/${encodeURIComponent(id)}`,
+    );
+    url.searchParams.set('api_key', TMDB_API_KEY);
+    url.searchParams.set('language', c.req.query('language') || 'fr-FR');
+    const response = await fetch(url);
+    return c.json(await response.json(), response.status);
+  } catch (error) {
+    console.error('[server] TMDB proxy failed:', error);
+    return c.json({ error: 'Streaming availability temporarily unavailable' }, 502);
+  }
+});
+
 const API_UPSTREAM = (process.env.API_UPSTREAM || 'http://api:25565').replace(/\/+$/, '');
 
 app.all('/api/*', async (c) => {
