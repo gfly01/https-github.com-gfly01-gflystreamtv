@@ -60,6 +60,62 @@ app.get('/api/motn/:type/:id', async (c) => {
   }
 });
 
+const WATCHMODE_API_KEY = process.env.WATCHMODE_API_KEY || '';
+const WATCHMODE_API_BASE = 'https://api.watchmode.com/v1';
+
+app.get('/api/watchmode/:type/:id', async (c) => {
+  const type = c.req.param('type');
+  const id = c.req.param('id');
+  const region = (c.req.query('region') || '').toUpperCase();
+
+  if (type !== 'movie' && type !== 'tv') {
+    return c.json({ error: 'invalid type' }, 400);
+  }
+  if (!WATCHMODE_API_KEY) {
+    return c.json({ error: 'WATCHMODE_API_KEY is not configured' }, 503);
+  }
+
+  try {
+    let imdbId = /^tt\d+$/.test(id) ? id : null;
+
+    if (!imdbId) {
+      if (!TMDB_API_KEY) {
+        return c.json({ error: 'TMDB_API_KEY is not configured' }, 503);
+      }
+      const tmdbPath = type === 'tv'
+        ? `tv/${encodeURIComponent(id)}/external_ids`
+        : `movie/${encodeURIComponent(id)}`;
+      const tmdbUrl = new URL(`${TMDB_API_BASE}/${tmdbPath}`);
+      tmdbUrl.searchParams.set('api_key', TMDB_API_KEY);
+      const tmdbResponse = await fetch(tmdbUrl);
+      if (!tmdbResponse.ok) {
+        return c.json({ error: 'Title not found' }, 404);
+      }
+      const tmdbData = await tmdbResponse.json();
+      imdbId = tmdbData.imdb_id || null;
+      if (!imdbId) {
+        return c.json({ error: 'No IMDb id for this title' }, 404);
+      }
+    }
+
+    const wmUrl = new URL(`${WATCHMODE_API_BASE}/title/${encodeURIComponent(imdbId)}/sources/`);
+    wmUrl.searchParams.set('apiKey', WATCHMODE_API_KEY);
+    const wmResponse = await fetch(wmUrl);
+    if (!wmResponse.ok) {
+      return c.json({ error: 'Watchmode request failed' }, wmResponse.status === 404 ? 404 : 502);
+    }
+    const sources = await wmResponse.json();
+    const filtered = Array.isArray(sources) && region
+      ? sources.filter((source) => String(source.region || '').toUpperCase() === region)
+      : sources;
+
+    return c.json(filtered, 200, { 'Cache-Control': 'public, max-age=3600' });
+  } catch (error) {
+    console.error('[server] Watchmode proxy failed:', error);
+    return c.json({ error: 'Streaming availability temporarily unavailable' }, 502);
+  }
+});
+
 const API_UPSTREAM = (process.env.API_UPSTREAM || 'http://api:25565').replace(/\/+$/, '');
 
 app.all('/api/*', async (c) => {
